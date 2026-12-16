@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>현우 도축 시뮬레이터</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <button id="shopBtn">🛒 상점</button>
+    <h1>현우 도축 시뮬레이터</h1>
+    <div id="coinCount">🪙 0 코인</div>
+  </header>
+
+  <main>
+    <h2>코인을 모아보세요!</h2>
+
+    <div class="game">
+      <img id="mainImage" src="images/main.png">
+    </div>
+
+    <button id="clickButton">🗡️ 도축하기</button>
+    <p>현우를 도축해서 코인을 얻으세요!</p>
+  </main>
+
+  <div id="shop" class="shop hidden">
+    <button id="shopButton">✖</button>
+    <h2>🛒 코인 상점</h2>
+    <p>도축 업그레이드</p>
+    <h3>가격: 🪙 50코인</h3>
+    <button id="upgradeBtn">업그레이드 구매</button>
+    <p id="level">현재 레벨: 0</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

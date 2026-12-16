@@ -1,0 +1,238 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #202044, #49346e);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  background: #17172f;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 13px 22px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+#shopBtn {
+  background: #ffae42;
+}
+
+#coins {
+  background: #34345d;
+  padding: 13px 20px;
+  border-radius: 15px;
+  font-size: 20px;
+  color: #ffe36b;
+}
+
+main {
+  padding: 45px 15px;
+}
+
+main h2 {
+  margin-bottom: 30px;
+}
+
+.game {
+  margin: auto;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#mainImage {
+  width: 240px;
+  height: 240px;
+  object-fit: contain;
+  border-radius: 25px;
+}
+
+#mainImage.active {
+  animation: shake 0.35s;
+  filter: drop-shadow(0 0 20px red);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px) rotate(-5deg); }
+  50% { transform: translateX(10px) rotate(5deg); }
+  75% { transform: translateX(-7px); }
+}
+
+#clickBtn {
+  background: linear-gradient(45deg, #ff4545, #ff8a43);
+  color: white;
+  font-size: 23px;
+  padding: 18px 55px;
+  margin-top: 20px;
+  box-shadow: 0 5px 20px #ff454577;
+}
+
+main p {
+  margin-top: 20px;
+  color: #ccc;
+}
+
+.floatCoin {
+  position: fixed;
+  color: #ffe34e;
+  font-size: 25px;
+  font-weight: bold;
+  pointer-events: none;
+  animation: floatUp 1s forwards;
+  z-index: 10;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100px) scale(1.4);
+  }
+}
+
+.shop {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #29294e;
+  padding: 35px;
+  width: 320px;
+  border: 2px solid #ffbc50;
+  border-radius: 20px;
+  box-shadow: 0 0 40px #0009;
+  z-index: 20;
+}
+
+.shop h2, .shop p, .shop h3 {
+  margin: 18px 0;
+}
+
+.shop button {
+  background: #ffae42;
+}
+
+#closeShop {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  padding: 7px 12px;
+}
+
+.hidden {
+  display: none;
+}
+
+
+/* 이미지 흔들림 */
+.shake {
+    animation: shake 0.3s;
+    filter: drop-shadow(0 0 20px red);
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px) rotate(-3deg); }
+    50% { transform: translateX(6px) rotate(3deg); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+
+/* 코인 팝업 */
+.coin-popup {
+    position: fixed;
+    color: #ffcc00;
+    font-size: 25px;
+    font-weight: bold;
+    pointer-events: none;
+    z-index: 999;
+    animation: coinUp 1s forwards;
+}
+
+@keyframes coinUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-80px) scale(1.4);
+    }
+}
+
+
+/* 칼날 효과 */
+.slash-effect {
+    position: fixed;
+    width: 160px;
+    height: 5px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        white,
+        #ff3333,
+        white,
+        transparent
+    );
+    border-radius: 50%;
+    box-shadow:
+        0 0 10px white,
+        0 0 20px red,
+        0 0 35px red;
+    z-index: 1000;
+    pointer-events: none;
+
+    animation: slash 0.35s ease-out forwards;
+}
+
+@keyframes slash {
+    0% {
+        opacity: 0;
+        transform: rotate(-45deg) scaleX(0);
+    }
+
+    30% {
+        opacity: 1;
+        transform: rotate(-45deg) scaleX(1.2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: rotate(-45deg) scaleX(0.2);
+    }
+}
+
+/* 이미지 피격 효과 */
+.main-hit {
+    filter: brightness(1.5) sepia(1) saturate(5)
+            drop-shadow(0 0 25px red) !important;
+}
