@@ -9,8 +9,37 @@
 </head>
 <body>
 
+
+<!-- 상점 창 -->
+<div id="shopModal" class="shop-modal">
+    <div class="shop-content">
+
+        <button id="closeShop" class="close-shop">✖</button>
+
+        <h1>🛒 코인 상점</h1>
+        <p>코인을 사용해서 아이템을 구매하세요!</p>
+
+        <div class="shop-coins">
+            🪙 <span id="shopCoinCount">0</span> 코인
+        </div>
+
+        <div class="shop-items">
+
+            <div class="shop-item">
+                <h2>⚔️ 도축 칼 강화</h2>
+                <p>칼로 베는 회수 + 1</p>
+                <h3 class="upgrade-price" data-upgrade="sword">가격: 200 코인</h3>
+                <button class="buy-btn" data-upgrade="sword">
+                    업그레이드(현재:1랩)
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
   <header>
-    <button id="shopBtn">🛒 상점</button>
+    <button id="shopButton">🛒 상점</button>
     <h1>현우 도축 시뮬레이터</h1>
     <div id="coinCount">🪙 0 코인</div>
   </header>
@@ -25,16 +54,6 @@
     <button id="clickButton">🗡️ 도축하기</button>
     <p>현우를 도축해서 코인을 얻으세요!</p>
   </main>
-
-  <div id="shop" class="shop hidden">
-    <button id="shopButton">✖</button>
-    <h2>🛒 코인 상점</h2>
-    <p>도축 업그레이드</p>
-    <h3>가격: 🪙 50코인</h3>
-    <button id="upgradeBtn">업그레이드 구매</button>
-    <p id="level">현재 레벨: 0</p>
-  </div>
-
   <script src="script.js"></script>
 </body>
 </html>
