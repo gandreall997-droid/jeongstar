@@ -217,17 +217,17 @@ main p {
 @keyframes slash {
     0% {
         opacity: 0;
-        transform: rotate(-45deg) scaleX(0);
+        transform: scaleX(0);
     }
 
     30% {
         opacity: 1;
-        transform: rotate(-45deg) scaleX(1.2);
+        transform: scaleX(1.2);
     }
 
     100% {
         opacity: 0;
-        transform: rotate(-45deg) scaleX(0.2);
+        transform: scaleX(0.2);
     }
 }
 
@@ -235,4 +235,89 @@ main p {
 .main-hit {
     filter: brightness(1.5) sepia(1) saturate(5)
             drop-shadow(0 0 25px red) !important;
+}
+
+
+/* 상점 배경 */
+.shop-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 상점 창 */
+.shop-content {
+    position: relative;
+    background: #24243a;
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 85%;
+    max-width: 600px;
+    text-align: center;
+    border: 3px solid gold;
+    box-shadow: 0 0 25px gold;
+}
+
+.close-shop {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    background: #ff4545;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.shop-coins {
+    color: gold;
+    font-size: 23px;
+    margin: 20px;
+}
+
+.shop-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.shop-item {
+    background: #383858;
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid #777;
+}
+
+.shop-item h2 {
+    font-size: 19px;
+}
+
+.shop-item p {
+    color: #ccc;
+}
+
+.buy-btn {
+    background: gold;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.buy-btn:hover {
+    background: orange;
+    transform: scale(1.05);
+}
+
+.buy-btn:disabled {
+    background: gray;
+    cursor: not-allowed;
 }
